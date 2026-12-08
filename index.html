@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="arcade" data-crt="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISHAL PANDEY // RETRO DEV PORTFOLIO</title>
+  <meta name="description" content="Retro gaming style portfolio of Vishal Pandey — Third-year B.Tech CS (Data Science) student, C++/Python developer, Web & AWS builder." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Optional CRT Scanline Overlay -->
+  <div class="crt-overlay" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Top Arcade HUD Header -->
+  <header class="hud-header" role="banner">
+    <div class="hud-inner">
+      <a href="#hero" class="hud-brand" aria-label="Vishal Pandey Home">
+        <span class="pixel-coin" aria-hidden="true"></span>
+        <span class="brand-text">VISHAL.EXE</span>
+        <span class="badge-live">P1 READY</span>
+      </a>
+
+      <nav class="hud-nav" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-chip active" data-section="hero"><span>01</span>HERO</a>
+        <a href="#skills" class="nav-chip" data-section="skills"><span>02</span>SKILLS</a>
+        <a href="#quests" class="nav-chip" data-section="quests"><span>03</span>QUESTS</a>
+        <a href="#education" class="nav-chip" data-section="education"><span>04</span>XP LOG</a>
+        <a href="#trophies" class="nav-chip" data-section="trophies"><span>05</span>TROPHIES</a>
+        <a href="#arcade" class="nav-chip" data-section="arcade"><span>06</span>MINIGAME</a>
+        <a href="#contact" class="nav-chip" data-section="contact"><span>07</span>SAVE PT</a>
+      </nav>
+
+      <div class="hud-controls">
+        <button id="themeToggle" class="arcade-btn small" type="button" title="Cycle Retro Palette">
+          <span class="btn-dot"></span>PALETTE: <span id="themeLabel">NEON</span>
+        </button>
+        <button id="crtToggle" class="arcade-btn small" type="button" aria-pressed="true" title="Toggle CRT Scanlines">
+          CRT: <span id="crtLabel">ON</span>
+        </button>
+        <button id="sfxToggle" class="arcade-btn small" type="button" aria-pressed="false" title="Toggle 8-Bit Sound Effects">
+          SFX: <span id="sfxLabel">OFF</span>
+        </button>
+        <button id="mobileMenuBtn" class="arcade-btn small mobile-only" type="button" aria-expanded="false" aria-controls="mobileNav">
+          MENU
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <nav id="mobileNav" class="mobile-nav" hidden aria-label="Mobile Navigation">
+      <a href="#hero" class="mobile-nav-link">01 // HERO PROFILE</a>
+      <a href="#skills" class="mobile-nav-link">02 // SKILL INVENTORY</a>
+      <a href="#quests" class="mobile-nav-link">03 // QUEST LOG (PROJECTS)</a>
+      <a href="#education" class="mobile-nav-link">04 // TRAINING &amp; XP LOG</a>
+      <a href="#trophies" class="mobile-nav-link">05 // TROPHY ROOM</a>
+      <a href="#arcade" class="mobile-nav-link">06 // BYTE RUNNER MINIGAME</a>
+      <a href="#contact" class="mobile-nav-link">07 // SAVE POINT &amp; COMMS</a>
+    </nav>
+  </header>
+
+  <main class="cabinet-main">
+    <!-- SECTION 1: HERO / CHARACTER SELECT -->
+    <section id="hero" class="stage-section hero-stage">
+      <div class="marquee-banner" aria-label="Status Ticker">
+        <div class="marquee-track">
+          <span>★ PLAYER 1: VISHAL PANDEY</span>
+          <span>★ CLASS: B.TECH CS (DATA SCIENCE)</span>
+          <span>★ BASE: GWALIOR, MADHYA PRADESH</span>
+          <span>★ ACTIVE QUEST: SEEKING SOFTWARE / DATA / WEB INTERNSHIP</span>
+          <span>★ DAILY GRIND: DSA &amp; DBMS PUSHED TO GITHUB</span>
+          <span>★ TIP: TRY KONAMI CODE ↑↑↓↓←→←→BA</span>
+          <span>★ PLAYER 1: VISHAL PANDEY</span>
+          <span>★ CLASS: B.TECH CS (DATA SCIENCE)</span>
+          <span>★ BASE: GWALIOR, MADHYA PRADESH</span>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <!-- Left: Pixel Character Card -->
+        <aside class="pixel-panel character-card">
+          <div class="panel-title-bar">
+            <span>CHARACTER SELECT</span>
+            <span class="tag-gold">LVL 05</span>
+          </div>
+
+          <div class="sprite-stage">
+            <div class="sprite-platform" aria-hidden="true"></div>
+            <!-- Custom 16-bit Pixel Art Developer Avatar SVG -->
+            <svg class="hero-sprite" viewBox="0 0 32 32" width="176" height="176" shape-rendering="crispEdges" role="img" aria-label="Pixel art avatar of Vishal Pandey">
+              <!-- Hair -->
+              <rect x="10" y="3" width="12" height="2" fill="#1b1b2f" />
+              <rect x="9" y="5" width="14" height="3" fill="#1b1b2f" />
+              <rect x="8" y="6" width="2" height="4" fill="#1b1b2f" />
+              <rect x="22" y="6" width="2" height="4" fill="#1b1b2f" />
+              <!-- Headphones Band -->
+              <rect x="8" y="4" width="16" height="1" fill="#36e2f8" />
+              <rect x="7" y="7" width="2" height="5" fill="#36e2f8" />
+              <rect x="23" y="7" width="2" height="5" fill="#36e2f8" />
+              <rect x="6" y="8" width="1" height="3" fill="#ffd447" />
+              <rect x="25" y="8" width="1" height="3" fill="#ffd447" />
+              <!-- Face -->
+              <rect x="10" y="8" width="12" height="8" fill="#f4b98d" />
+              <rect x="10" y="15" width="12" height="1" fill="#dda074" />
+              <!-- Glasses & Eyes -->
+              <rect x="10" y="10" width="5" height="3" fill="#0d1117" />
+              <rect x="17" y="10" width="5" height="3" fill="#0d1117" />
+              <rect x="15" y="11" width="2" height="1" fill="#0d1117" />
+              <rect x="11" y="11" width="3" height="1" fill="#38f98a" />
+              <rect x="18" y="11" width="3" height="1" fill="#38f98a" />
+              <!-- Smile -->
+              <rect x="14" y="14" width="4" height="1" fill="#8b4a39" />
+              <!-- Neck & Hoodie -->
+              <rect x="14" y="16" width="4" height="2" fill="#dda074" />
+              <rect x="8" y="18" width="16" height="9" fill="#5e43f3" />
+              <rect x="10" y="18" width="12" height="8" fill="#7158ff" />
+              <!-- Hoodie Strings & Emblem -->
+              <rect x="13" y="18" width="1" height="4" fill="#e2e8f0" />
+              <rect x="18" y="18" width="1" height="4" fill="#e2e8f0" />
+              <rect x="14" y="21" width="4" height="3" fill="#ffd447" />
+              <!-- Arms & Hands holding laptop/controller -->
+              <rect x="6" y="19" width="2" height="6" fill="#5e43f3" />
+              <rect x="24" y="19" width="2" height="6" fill="#5e43f3" />
+              <rect x="6" y="25" width="2" height="2" fill="#f4b98d" />
+              <rect x="24" y="25" width="2" height="2" fill="#f4b98d" />
+              <!-- Pants & Shoes -->
+              <rect x="10" y="27" width="5" height="3" fill="#1e293b" />
+              <rect x="17" y="27" width="5" height="3" fill="#1e293b" />
+              <rect x="9" y="30" width="6" height="2" fill="#38f98a" />
+              <rect x="17" y="30" width="6" height="2" fill="#38f98a" />
+            </svg>
+            <div class="floating-xp">+XP DAILY</div>
+          </div>
+
+          <div class="stat-bars">
+            <div class="stat-row">
+              <div class="stat-label"><span>HP // DSA &amp; DBMS</span><span>80/100</span></div>
+              <div class="pixel-bar"><div class="pixel-fill hp" style="width: 80%"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>MP // C++ &amp; PYTHON</span><span>85/100</span></div>
+              <div class="pixel-bar"><div class="pixel-fill mp" style="width: 85%"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>XP // SGPA CURVE</span><span>8.04 PEAK</span></div>
+              <div class="pixel-bar"><div class="pixel-fill xp" style="width: 88%"></div></div>
+            </div>
+          </div>
+
+          <div class="char-meta-grid">
+            <div class="meta-cell">
+              <span class="meta-k">SEMESTER</span>
+              <span class="meta-v">5TH SEM</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-k">CGPA (1-3)</span>
+              <span class="meta-v">7.20</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-k">QUESTS</span>
+              <span class="meta-v">4 CLEARED</span>
+            </div>
+            <div class="meta-cell">
+              <span class="meta-k">BADGES</span>
+              <span class="meta-v">6 EARNED</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right: Hero Title & RPG Dialog Box -->
+        <div class="pixel-panel hero-brief">
+          <div class="panel-title-bar">
+            <span>PLAYER PROFILE // GWALIOR, MP</span>
+            <span class="blink-status">● INTERNSHIP READY</span>
+          </div>
+
+          <div class="hero-headline-wrap">
+            <p class="eyebrow">&gt; PRESS START TO INSPECT BUILD</p>
+            <h1 class="hero-name">VISHAL PANDEY</h1>
+            <p class="hero-class">B.Tech Computer Science (Data Science) · ITM Gwalior</p>
+          </div>
+
+          <div class="rpg-dialog-box">
+            <div class="dialog-header">
+              <span>CHARACTER LORE</span>
+              <button id="replayTypeBtn" class="arcade-btn tiny" type="button">REPLAY DIALOG</button>
+            </div>
+            <p id="rpgDialogText" class="dialog-copy">
+              Third-year B.Tech student (Computer Science, Data Science) with a working foundation in C++ (STL), Python and OOPs, and hands-on project experience across Python, web development and AWS. Strengthening DSA and DBMS through daily practice pushed to GitHub. Seeking an internship to apply my skills and keep growing.
+            </p>
+            <span class="dialog-caret" aria-hidden="true">▼</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#quests" class="arcade-btn primary">START QUESTS (PROJECTS)</a>
+            <a href="#arcade" class="arcade-btn accent">PLAY MINI-GAME</a>
+            <button id="copyEmailHero" class="arcade-btn" type="button">COPY EMAIL</button>
+          </div>
+
+          <div class="profile-links-row">
+            <a href="https://github.com/victor-vishal" target="_blank" rel="noopener noreferrer" class="pixel-link-pill">
+              <span class="pill-icon">GH</span> github.com/victor-vishal
+            </a>
+            <a href="https://www.linkedin.com/in/vishhalpandey" target="_blank" rel="noopener noreferrer" class="pixel-link-pill">
+              <span class="pill-icon">IN</span> linkedin.com/in/vishhalpandey
+            </a>
+            <a href="mailto:victorvishal12@gmail.com" class="pixel-link-pill">
+              <span class="pill-icon">@</span> victorvishal12@gmail.com
+            </a>
+            <span class="pixel-link-pill muted-pill" title="Listed on resume header">
+              <span class="pill-icon">GC</span> Google Skills Profile
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TECHNICAL SKILLS / INVENTORY -->
+    <section id="skills" class="stage-section">
+      <div class="section-header">
+        <div>
+          <span class="section-code">STAGE 02 // EQUIPPED LOADOUT</span>
+          <h2 class="section-title">SKILL TREE &amp; INVENTORY</h2>
+        </div>
+        <p class="section-sub">Click any item slot to inspect its loadout details.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Skill Categories">
+        <button class="filter-tab active" data-skill-filter="all" type="button">ALL ITEMS</button>
+        <button class="filter-tab" data-skill-filter="programming" type="button">PROGRAMMING</button>
+        <button class="filter-tab" data-skill-filter="core" type="button">CORE CS</button>
+        <button class="filter-tab" data-skill-filter="web" type="button">WEB &amp; DESIGN</button>
+        <button class="filter-tab" data-skill-filter="exposure" type="button">PROJECT EXPOSURE</button>
+        <button class="filter-tab" data-skill-filter="tools" type="button">TOOLS</button>
+        <button class="filter-tab" data-skill-filter="ai" type="button">AI-ASSISTED DEV</button>
+      </div>
+
+      <div class="inventory-layout">
+        <div id="skillGrid" class="skill-grid" aria-live="polite">
+          <!-- Populated dynamically from resume data in app.js -->
+        </div>
+
+        <aside class="pixel-panel item-inspector" aria-live="polite">
+          <div class="panel-title-bar">
+            <span>ITEM INSPECTOR</span>
+            <span id="inspectorCat" class="tag-cyan">LOADOUT</span>
+          </div>
+          <div class="inspector-body">
+            <div id="inspectorIcon" class="inspector-icon" aria-hidden="true">⚔</div>
+            <h3 id="inspectorTitle" class="inspector-title">SELECT AN ITEM</h3>
+            <p id="inspectorDesc" class="inspector-desc">
+              Tap or click any skill slot in the inventory grid to view its category and role in Vishal's engineering toolkit.
+            </p>
+            <div id="inspectorMeta" class="inspector-meta"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROJECTS / QUEST LOG -->
+    <section id="quests" class="stage-section">
+      <div class="section-header">
+        <div>
+          <span class="section-code">STAGE 03 // MISSION ARCHIVE</span>
+          <h2 class="section-title">QUEST LOG (PROJECTS)</h2>
+        </div>
+        <p class="section-sub">4 completed builds across Computer Vision, AWS Cloud, PHP &amp; Web APIs.</p>
+      </div>
+
+      <div id="questsGrid" class="quests-grid">
+        <!-- Populated dynamically in app.js -->
+      </div>
+    </section>
+
+    <!-- SECTION 4: EDUCATION / TRAINING GROUNDS & SGPA CURVE -->
+    <section id="education" class="stage-section">
+      <div class="section-header">
+        <div>
+          <span class="section-code">STAGE 04 // LEVEL PROGRESSION</span>
+          <h2 class="section-title">TRAINING GROUNDS &amp; XP LOG</h2>
+        </div>
+        <p class="section-sub">Academic milestones and upward SGPA progression across semesters.</p>
+      </div>
+
+      <div class="edu-layout">
+        <!-- Left: SGPA Pixel Chart -->
+        <div class="pixel-panel xp-chart-panel">
+          <div class="panel-title-bar">
+            <span>SGPA LEVEL-UP CURVE</span>
+            <span class="tag-gold">CGPA: 7.2 (SEM 1–3)</span>
+          </div>
+          <p class="chart-caption">Consistent upward trajectory across Semesters 1 → 3 at ITM Gwalior (Currently in 5th Semester).</p>
+
+          <div class="pixel-chart" role="img" aria-label="SGPA progression bar chart: Semester 1 6.62, Semester 2 7.19, Semester 3 8.04">
+            <div class="chart-col">
+              <span class="chart-val">6.62</span>
+              <div class="chart-bar-wrap">
+                <div class="chart-bar" data-target-height="66.2%" style="height: 66.2%"></div>
+              </div>
+              <span class="chart-lbl">SEM 1</span>
+            </div>
+            <div class="chart-arrow" aria-hidden="true">→</div>
+            <div class="chart-col">
+              <span class="chart-val">7.19</span>
+              <div class="chart-bar-wrap">
+                <div class="chart-bar mid" data-target-height="71.9%" style="height: 71.9%"></div>
+              </div>
+              <span class="chart-lbl">SEM 2</span>
+            </div>
+            <div class="chart-arrow" aria-hidden="true">→</div>
+            <div class="chart-col">
+              <span class="chart-val peak">8.04</span>
+              <div class="chart-bar-wrap">
+                <div class="chart-bar peak" data-target-height="80.4%" style="height: 80.4%"></div>
+              </div>
+              <span class="chart-lbl">SEM 3</span>
+            </div>
+            <div class="chart-arrow" aria-hidden="true">→</div>
+            <div class="chart-col current">
+              <span class="chart-val">NOW</span>
+              <div class="chart-bar-wrap">
+                <div class="chart-bar active-quest" style="height: 85%"></div>
+              </div>
+              <span class="chart-lbl">SEM 5</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Education Timeline -->
+        <div class="edu-timeline">
+          <article class="pixel-panel edu-card active-edu">
+            <div class="edu-top">
+              <span class="edu-year">2024 – PRESENT</span>
+              <span class="tag-green">ACTIVE CAMPAIGN</span>
+            </div>
+            <h3 class="edu-school">ITM Gwalior (RGPV, Bhopal)</h3>
+            <p class="edu-degree">B.Tech in Computer Science (Data Science)</p>
+            <p class="edu-stats">CGPA: 7.2 (Semesters 1–3) · SGPA: 6.62 → 7.19 → 8.04 · Currently in 5th semester</p>
+          </article>
+
+          <article class="pixel-panel edu-card">
+            <div class="edu-top">
+              <span class="edu-year">2024</span>
+              <span class="tag-cyan">CLEARED</span>
+            </div>
+            <h3 class="edu-school">Army Public School, Gwalior</h3>
+            <p class="edu-degree">Class XII (CBSE)</p>
+            <p class="edu-stats">Score: 76.8%</p>
+          </article>
+
+          <article class="pixel-panel edu-card">
+            <div class="edu-top">
+              <span class="edu-year">2022</span>
+              <span class="tag-cyan">CLEARED</span>
+            </div>
+            <h3 class="edu-school">Army Public School, Gwalior</h3>
+            <p class="edu-degree">Class X (CBSE)</p>
+            <p class="edu-stats">Score: 85.6%</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CERTIFICATIONS & LANGUAGES / TROPHY ROOM -->
+    <section id="trophies" class="stage-section">
+      <div class="section-header">
+        <div>
+          <span class="section-code">STAGE 05 // ACHIEVEMENTS</span>
+          <h2 class="section-title">TROPHY ROOM &amp; LANGUAGES</h2>
+        </div>
+        <p class="section-sub">Unlocked certifications, workshops, simulations, and spoken languages.</p>
+      </div>
+
+      <div id="trophiesGrid" class="trophies-grid">
+        <!-- Populated dynamically in app.js -->
+      </div>
+
+      <div class="pixel-panel languages-banner">
+        <div class="lang-title">COMMUNICATION MODULES (LANGUAGES)</div>
+        <div class="lang-chips">
+          <span class="lang-chip"><span class="pixel-dot"></span> ENGLISH — FLUENT</span>
+          <span class="lang-chip"><span class="pixel-dot"></span> HINDI — FLUENT</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PLAYABLE ARCADE MINIGAME -->
+    <section id="arcade" class="stage-section">
+      <div class="section-header">
+        <div>
+          <span class="section-code">BONUS STAGE // PLAYABLE CABINET</span>
+          <h2 class="section-title">BYTE RUNNER: INTERNSHIP QUEST</h2>
+        </div>
+        <p class="section-sub">Catch golden XP Coins &amp; Skill Gems (+10 / +25) while dodging Bug Gremlins!</p>
+      </div>
+
+      <div class="pixel-panel arcade-cabinet">
+        <div class="cabinet-hud">
+          <span>SCORE: <strong id="gameScore">000</strong></span>
+          <span>HIGH SCORE: <strong id="gameHighScore">000</strong></span>
+          <span>LIVES: <strong id="gameLives">♥♥♥</strong></span>
+          <button id="gameStartBtn" class="arcade-btn primary small" type="button">START GAME</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="arcadeCanvas" width="760" height="300" aria-label="Playable retro mini-game canvas"></canvas>
+          <div id="gameOverlay" class="game-overlay">
+            <p class="overlay-title">INSERT COIN // PRESS START</p>
+            <p class="overlay-hint">Use ← → or A / D keys (or buttons below) to move Vishal's sprite.</p>
+            <button id="overlayStartBtn" class="arcade-btn primary" type="button">PLAY NOW</button>
+          </div>
+        </div>
+
+        <div class="touch-controls" aria-label="On-screen game controls">
+          <button id="moveLeftBtn" class="arcade-btn" type="button">◀ LEFT</button>
+          <button id="moveRightBtn" class="arcade-btn" type="button">RIGHT ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CONTACT / SAVE POINT -->
+    <section id="contact" class="stage-section">
+      <div class="section-header">
+        <div>
+          <span class="section-code">STAGE 06 // SAVE POINT</span>
+          <h2 class="section-title">SEND TRANSMISSION</h2>
+        </div>
+        <p class="section-sub">Ready for internships, collaborations, and developer quests.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="pixel-panel save-card">
+          <div class="panel-title-bar">
+            <span>SAVE CRYSTAL // DIRECT LINKS</span>
+            <span class="tag-green">ONLINE</span>
+          </div>
+          <ul class="contact-list">
+            <li>
+              <span class="c-label">EMAIL</span>
+              <a href="mailto:victorvishal12@gmail.com" class="c-value">victorvishal12@gmail.com</a>
+              <button id="copyEmailContact" class="arcade-btn tiny" type="button">COPY</button>
+            </li>
+            <li>
+              <span class="c-label">LINKEDIN</span>
+              <a href="https://www.linkedin.com/in/vishhalpandey" target="_blank" rel="noopener noreferrer" class="c-value">/in/vishhalpandey</a>
+            </li>
+            <li>
+              <span class="c-label">GITHUB</span>
+              <a href="https://github.com/victor-vishal" target="_blank" rel="noopener noreferrer" class="c-value">/victor-vishal</a>
+            </li>
+            <li>
+              <span class="c-label">LOCATION</span>
+              <span class="c-value">Gwalior, Madhya Pradesh</span>
+            </li>
+            <li>
+              <span class="c-label">BADGE</span>
+              <span class="c-value">Google Skills Profile</span>
+            </li>
+          </ul>
+        </div>
+
+        <form id="commsForm" class="pixel-panel comms-form">
+          <div class="panel-title-bar">
+            <span>COMPOSE MESSAGE</span>
+            <span class="tag-cyan">MAILTO DISPATCH</span>
+          </div>
+          <div class="form-row">
+            <label for="senderName">PLAYER NAME</label>
+            <input id="senderName" name="name" type="text" placeholder="Recruiter / Teammate Name" required />
+          </div>
+          <div class="form-row">
+            <label for="senderSubject">QUEST TYPE</label>
+            <input id="senderSubject" name="subject" type="text" placeholder="Internship Opportunity / Project Collab" required />
+          </div>
+          <div class="form-row">
+            <label for="senderMessage">TRANSMISSION</label>
+            <textarea id="senderMessage" name="message" rows="4" placeholder="Write your message for Vishal..." required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="arcade-btn primary">OPEN EMAIL CLIENT</button>
+            <button id="copyMsgBtn" type="button" class="arcade-btn">COPY MESSAGE</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="arcade-footer">
+    <p>© 2026 VISHAL PANDEY · BUILT IN 16-BIT RETRO SPIRIT · GWALIOR, INDIA</p>
+    <p class="footer-hint">SECRET: TRY ↑ ↑ ↓ ↓ ← → ← → B A ON YOUR KEYBOARD</p>
+  </footer>
+
+  <!-- Quest Mission Brief Modal -->
+  <div id="questModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="pixel-panel modal-window">
+      <div class="panel-title-bar">
+        <span id="modalCode">MISSION BRIEF</span>
+        <button id="closeModalBtn" class="arcade-btn tiny" type="button" aria-label="Close modal">X CLOSE</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalArt" class="modal-art" aria-hidden="true"></div>
+        <h3 id="modalTitle" class="modal-title"></h3>
+        <p id="modalRole" class="modal-role"></p>
+        <p id="modalSummary" class="modal-summary"></p>
+        <div class="modal-section">
+          <h4>LOOT &amp; TECH STACK</h4>
+          <div id="modalStack" class="stack-pills"></div>
+        </div>
+        <div class="modal-actions">
+          <a href="https://github.com/victor-vishal" target="_blank" rel="noopener noreferrer" class="arcade-btn primary">VIEW GITHUB PROFILE</a>
+          <button id="modalDoneBtn" class="arcade-btn" type="button">RETURN TO LOG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="arcade-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
